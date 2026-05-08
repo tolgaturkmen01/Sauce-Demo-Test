@@ -1,43 +1,41 @@
 <div align="center">
 
-# 🚀 Sauce Demo - High-Performance E2E Automation Suite
+# 🚀 Sauce Demo - BDD Test Automation Framework
 
-**An engineered, scalable, and robust End-to-End automation framework for the [Sauce Demo](https://www.saucedemo.com/) ecosystem.**
+**An enterprise-grade, scalable, and robust Behavior-Driven Development (BDD) automation suite for the [Sauce Demo](https://www.saucedemo.com/) ecosystem.**
 
-[![Python](https://img.shields.io/badge/Python-3.9+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://www.java.com/)
+[![Maven](https://img.shields.io/badge/Apache_Maven-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white)](https://maven.apache.org/)
+[![Cucumber](https://img.shields.io/badge/Cucumber-23D96C?style=for-the-badge&logo=cucumber&logoColor=white)](https://cucumber.io/)
 [![Selenium](https://img.shields.io/badge/Selenium-WebDriver-43B02A?style=for-the-badge&logo=selenium&logoColor=white)](https://www.selenium.dev/)
-[![Pytest](https://img.shields.io/badge/Pytest-Testing-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white)](https://docs.pytest.org/)
-[![WSL](https://img.shields.io/badge/Platform-WSL_Ubuntu-E95420?style=for-the-badge&logo=ubuntu&logoColor=white)]()
 
 ---
 
-**Built with a focus on execution speed, reliability, and modularity.** *Optimized for clean-code enthusiasts and performance-driven developers.*
+**Built with a focus on readability, execution speed, and modularity.** *Bridging the gap between technical execution and business requirements.*
 
 </div>
 
 ## 📑 Overview
 
-This repository hosts a sophisticated E2E test automation suite designed for the **Swag Labs (Sauce Demo)** web application. Leveraging the **Page Object Model (POM)** architectural pattern, the framework ensures high maintainability and reduces code duplication.
+This repository hosts a highly maintainable E2E test automation framework designed for the **Swag Labs (Sauce Demo)** web application. By leveraging **Behavior-Driven Development (BDD)** with Cucumber, the test scenarios are written in plain English (Gherkin syntax), making them easily understandable for both technical and non-technical stakeholders.
 
-Whether you are running tests on a local machine or within a **WSL/Linux** environment, this project provides a seamless, zero-config execution experience.
+Powered by **Java** and managed via **Maven**, this framework ensures a stable, optimized, and seamless execution experience.
 
 ## ✨ Key Features
 
-- 🏗️ **Architectural Excellence:** Fully implemented Page Object Model (POM) for clean separation of concerns.
-- ⚡ **Optimized Latency:** Utilizes dynamic waits and explicit synchronization to eliminate "flaky" tests and maximize execution speed.
-- 🧪 **Comprehensive Coverage:** Validates critical paths including authentication, inventory management, and the checkout workflow.
-- 📊 **Rich Reporting:** Integrated with Pytest for detailed terminal logging and compatible with Allure for visual analytics.
-- 🐧 **Environment Ready:** Fully tested and optimized for **WSL (Ubuntu)** on high-performance hardware.
+- 🥒 **BDD Approach:** Scenarios written in Gherkin (`.feature` files) for ultimate readability and collaboration.
+- 🏗️ **Architectural Excellence:** Clean separation of concerns using Step Definitions, Hooks, and Dependency Injection for state management.
+- ⚡ **Optimized Execution:** Intelligent dynamic waits and optimized WebDriver management to reduce test flakiness and execution time.
+- 📊 **Rich Reporting:** Automatic generation of comprehensive HTML and JSON reports natively via Cucumber.
+- 📦 **Dependency Management:** Streamlined build lifecycle and library management using Apache Maven.
 
 ## 🛠️ Tech Stack
 
-- **Core:** [Python](https://www.python.org/)
-- **Driver:** [Selenium WebDriver](https://www.selenium.dev/)
-- **Framework:** [Pytest](https://docs.pytest.org/)
-- **Pattern:** Page Object Model (POM)
-- **Environment:** WSL / Linux / Windows
-
-## 📂 Project Architecture
+- **Language:** Java
+- **Build Tool:** Apache Maven
+- **BDD Framework:** Cucumber
+- **Browser Automation:** Selenium WebDriver
+- **Runner:** JUnit / TestNG
 
 ## 📂 Project Architecture
 
@@ -45,25 +43,23 @@ Whether you are running tests on a local machine or within a **WSL/Linux** envir
 Sauce-Demo-Test/
 ├── src/test/
 │   ├── java/                       # Java source code
-│   │   ├── hooks/                  # Global setup and teardown (Cucumber Hooks)
+│   │   ├── hooks/                  # Global setup and teardown (Browser init, etc.)
 │   │   │   └── Hooks.java
-│   │   ├── runner/                 # Test execution runner class
+│   │   ├── runner/                 # Test execution entry point
 │   │   │   └── TestRunner.java
-│   │   ├── steps/                  # Step definitions matching feature files
+│   │   ├── steps/                  # Step definitions binding Gherkin to Java
 │   │   │   ├── CartSteps.java
 │   │   │   ├── CheckoutSteps.java
-│   │   │   ├── Hooks.java
 │   │   │   └── InventorySteps.java
 │   │   └── support/                # State management and context sharing
 │   │       └── TestContext.java
 │   └── resources/                  # Non-Java resources
-│       └── features/               # BDD Cucumber feature files (.feature)
+│       └── features/               # BDD Gherkin scenarios
 │           ├── cart.feature
 │           ├── checkout.feature
 │           └── inventory.feature
-├── target/                         # Maven build output and test reports
-│   ├── cucumber-report-html/       # Generated HTML reports
-│   ├── surefire-reports/           # Maven Surefire plugin reports
-│   └── cucumber.json               # JSON report for integrations
-├── .gitignore                      # Ignored files and directories
-└── pom.xml                         # Maven dependencies and configuration
+├── target/                         # Compiled classes and reports
+│   ├── cucumber-report-html/       # Generated visual HTML reports
+│   └── cucumber.json               # Raw JSON report data
+├── .gitignore                      # Version control exclusion rules
+└── pom.xml                         # Maven dependencies and configurations
